@@ -1,0 +1,15 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+
+# Test outputs & temporary files
+*.pptx
+*.doc
+*.docx
+response.json
+.DS_Store
+
+# Virtual environments
+venv/
+.env
