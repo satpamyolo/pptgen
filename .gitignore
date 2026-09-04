@@ -3,12 +3,24 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Test outputs & temporary files
-*.pptx
-*.doc
-*.docx
+# Ignore root-level test presentations and documents
+/*.pptx
+/*.doc
+/*.docx
 response.json
 .DS_Store
+
+# Whitelist required presentation templates
+!cover/
+!cover/*.pptx
+!rd/
+!rd/**
+!rd/**/*.pptx
+!template/
+!template/*.pptx
+
+# Exclude local guidance/notes
+gemini.md
 
 # Virtual environments
 venv/
