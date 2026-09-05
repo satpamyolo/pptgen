@@ -814,8 +814,8 @@ def render_doa_umat_section(prs: Presentation, section: Dict[str, Any], is_javan
             else:
                 closing_text = c
                 cur_intention = None
-        elif re.match(r'^(L\b|Lektor\b)?\s*[:.\t-]?\s*(Bagi|Kangge)\b', cleaned, re.I):
-            c_title = re.sub(r'^(L\b|Lektor\b)\s*[:.\t-]?\s*', '', cleaned, flags=re.I).strip()
+        elif re.match(r'^(L\b|Lektor\b|\d+[\.\)]|[a-zA-Z][\.\)])?\s*[:.\t-]?\s*(Bagi|Untuk|Kangge|Kangg[eé]|Kagem|Kag[eê]m|Kagemipun|Kanggepun|Kangg[eé]ipun)\b', cleaned, re.I):
+            c_title = re.sub(r'^(L\b|Lektor\b|\d+[\.\)]|[a-zA-Z][\.\)])\s*[:.\t-]?\s*', '', cleaned, flags=re.I).strip()
             cur_intention = {'title': c_title, 'body': '', 'response': default_response}
             intentions.append(cur_intention)
         elif re.match(r'^(U\b|Umat\b)', cleaned, re.I):
@@ -829,7 +829,7 @@ def render_doa_umat_section(prs: Presentation, section: Dict[str, Any], is_javan
                 closing_response = c_resp
         else:
             if cur_intention:
-                body_p = re.sub(r'(Marilah kita mohon|Kawula nyuwun)\s*…?', '', cleaned, flags=re.I).strip()
+                body_p = re.sub(r'(Marilah kita mohon|Kawula nyuwun|Nyuwun)\s*[\.…\s]*$', '', cleaned, flags=re.I).strip()
                 cur_intention['body'] = (cur_intention['body'] + " " + body_p).strip() if cur_intention['body'] else body_p
             elif not opening_text:
                 opening_text = cleaned
