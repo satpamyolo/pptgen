@@ -25,3 +25,6 @@ gemini.md
 # Virtual environments
 venv/
 .env
+
+# Local generated test decks
+test_output/
